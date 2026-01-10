@@ -89,7 +89,7 @@ export default function ChatScreen() {
     return (
         <SafeAreaView style={styles.container}>
             {/* Debug / Simulation Controls */}
-            <TouchableOpacity onPress={() => setShowDebug(!showDebug)} style={styles.debugHeader}>
+            <TouchableOpacity onPress={() => setShowDebug(!showDebug)} style={styles.header}>
                 <Text style={styles.debugTitle}>⚙️ Simulator Config ({personality}, Day {daysUsed})</Text>
             </TouchableOpacity>
 
