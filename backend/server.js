@@ -2,34 +2,51 @@ const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const dotenv = require('dotenv');
+const { OpenAI } = require('openai');
+const { buildSystemPrompt } = require('./utils/promptBuilder');
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5001; // 5001 to avoid conflict with default Expo 8081 or Mac AirPlay 5000
+const PORT = process.env.PORT || 5001;
 
 app.use(cors());
 app.use(bodyParser.json());
+
+const openai = new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY,
+});
 
 // Basic health check
 app.get('/', (req, res) => {
     res.send('Fitness Chatbot Backend is running');
 });
 
-// Chat endpoint (Placeholder for Phase 3)
+// Chat endpoint
 app.post('/api/chat', async (req, res) => {
     try {
-        const { message, history } = req.body;
+        const { message, history, context } = req.body;
 
-        // TODO: Integrate OpenAI here
-        const mockResponse = {
-            response: "Echo from server: " + message
-        };
+        // Generate adaptive system prompt
+        const systemPrompt = buildSystemPrompt(context || {});
 
-        res.json(mockResponse);
+        const messages = [
+            { role: 'system', content: systemPrompt },
+            ...(history || []), // Previous messages
+            { role: 'user', content: message }
+        ];
+
+        const completion = await openai.chat.completions.create({
+            model: "gpt-3.5-turbo",
+            messages: messages,
+        });
+
+        const aiResponse = completion.choices[0].message.content;
+
+        res.json({ response: aiResponse });
     } catch (error) {
         console.error('Error in chat endpoint:', error);
-        res.status(500).json({ error: 'Internal Server Error' });
+        res.status(500).json({ error: 'Failed to generate response from AI' });
     }
 });
 
