@@ -47,8 +47,8 @@ export default function ChatScreen() {
                 sleep_hours: 6 + Math.floor(Math.random() * 3), // 6-9
             };
 
-            // NOTE: iOS Simulator uses localhost. Android Emulator needs 10.0.2.2.
-            const response = await fetch('http://localhost:5001/api/chat', {
+            // NOTE: Use 127.0.0.1 for iOS Simulator. Use 10.0.2.2 for Android Emulator.
+            const response = await fetch('http://127.0.0.1:5001/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
