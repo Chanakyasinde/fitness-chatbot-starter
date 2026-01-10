@@ -144,8 +144,16 @@ export default function ChatScreen() {
 
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: '#f5f6fa' },
-    debugHeader: { padding: 10, backgroundColor: '#2c3e50', alignItems: 'center' },
+    header: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        padding: 10,
+        backgroundColor: '#2c3e50'
+    },
     debugTitle: { color: '#fff', fontWeight: 'bold' },
+    coinContainer: { backgroundColor: '#f1c40f', paddingVertical: 5, paddingHorizontal: 10, borderRadius: 15 },
+    coinText: { fontWeight: 'bold', color: '#2c3e50' },
     debugPanel: { backgroundColor: '#34495e', padding: 10 },
     label: { color: '#bdc3c7', fontSize: 12, marginTop: 5 },
     row: { flexDirection: 'row', marginTop: 5 },
