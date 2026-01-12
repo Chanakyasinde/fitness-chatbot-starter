@@ -13,30 +13,51 @@ A mobile-first AI-powered fitness chatbot capable of adapting its tone and advic
   - **Settled (4-8 days)**: Friendly nudges.
   - **Veteran (9+ days)**: Execution-focused.
 - **Context-Aware**: Injects daily steps, exercise, and sleep data into prompts.
-- **Simulation Mode**: Toggle personalities and stages directly in the Chat UI.
+- **Midnight Bloom UI**:
+  - Premium **Glassmorphism** design.
+  - Fluid **Moti** animations.
+  - Custom **Poppins** typography.
+  - Deep gradient aesthetics.
+- **Secure Authentication**: JWT-based login/signup with secure storage.
 
 ## 🛠 Tech Stack
 
-- **Frontend**: React Native (Expo) - Managed Workflow
+- **Frontend**: React Native (Expo Router)
+  - `expo-blur`
+  - `moti`
+  - `react-native-safe-area-context`
+  - `axios`
 - **Backend**: Node.js + Express
-- **AI**: OpenAI Chat Completion API (`gpt-3.5-turbo`)
+- **Database**: MongoDB (Mongoose)
+- **AI**: Google Gemini API (`@google/generative-ai`)
 
 ## 🏗 Setup Instructions
 
 1. **Install Dependencies**:
    ```bash
+   # Install root/frontend dependencies
    npm install
-   cd backend && npm install && cd ..
+
+   # Install backend dependencies
+   cd backend
+   npm install
+   cd ..
    ```
 
 2. **Environment Variables**:
-   - Rename `backend/.env.example` to `backend/.env` (if exists) or create it.
-   - Add your OpenAI Key: `OPENAI_API_KEY=sk-proj-...`
+   - Create `backend/.env` with the following:
+     ```env
+     PORT=8000
+     MONGODB_URI=your_mongodb_connection_string
+     GEMINI_API_KEY=your_gemini_api_key
+     JWT_SECRET=your_secret_key
+     ```
+   - Frontend uses `EXPO_PUBLIC_API_URL` (defaults to http://localhost:8000).
 
 3. **Run Backend** (Terminal 1):
    ```bash
    cd backend
-   node server.js
+   npm run dev
    ```
 
 4. **Run Frontend** (Terminal 2):
@@ -44,20 +65,9 @@ A mobile-first AI-powered fitness chatbot capable of adapting its tone and advic
    npx expo start
    ```
 
-## 🧠 Prompt Composition Logic
+## 🧠 Architecture
 
-The backend (`utils/promptBuilder.js`) dynamically constructs the system prompt:
-
-1. **Personality Selection**: Defaults to 'A' if not specified.
-2. **Stage Calculation**: Maps `daysUsed` to tone instructions.
-3. **Context Injection**:
-   ```text
-   ### USER PROFILING
-   - Personality Type: Goal Finisher
-   - App Usage: 10 days (Stage: Veteran)
-   
-   ### CURRENT CONTEXT
-   - Steps: 8500
-   - Sleep: 6.5 hrs
-   ```
-4. **Safety Instructions**: Explicit refusal of medical advice.
+The app uses a client-server architecture:
+- **Frontend**: Handles UI, Auth, and Chat state. Uses Expo Router for file-based navigation.
+- **Backend**: Manages User data, Chat logs, and AI interaction.
+- **Gemini Service**: Dynamically constructs system prompts based on user profile and lifestyle data.
